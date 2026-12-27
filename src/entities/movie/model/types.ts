@@ -2,6 +2,8 @@ export interface Movie {
   id: number;
   title: string;
   actors: string[];
+  director: string;
+  duration: number; //minutes
   year: number;
   genre: string;
   trailer: TrailerParams;

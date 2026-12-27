@@ -47,6 +47,8 @@ export async function GET(request: NextRequest) {
     const title = faker.company.name();
     const actorsCount = faker.number.int({ min: 2, max: 4 });
     const actors = Array.from({ length: actorsCount }, () => faker.person.fullName());
+    const director = faker.person.fullName();
+    const duration = faker.number.int({ min: 80, max: 180 });
     const year = faker.number.int({ min: 1970, max: 2026 });
     const genre = faker.book.genre();
     const likes = roundRandom(avgLikes, prng);
@@ -62,6 +64,8 @@ export async function GET(request: NextRequest) {
       id: index,
       title,
       actors,
+      director,
+      duration,
       year,
       genre,
       trailer: { seed: `${seed}:${index}` },
