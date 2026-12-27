@@ -10,6 +10,9 @@ importers:
       "@base-ui/react":
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      "@faker-js/faker":
+        specifier: ^10.6.0
+        version: 10.6.0
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -28,6 +31,9 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
+      seedrandom:
+        specifier: ^3.0.5
+        version: 3.0.5
       shadcn:
         specifier: ^4.24.1
         version: 4.24.1
@@ -47,6 +53,9 @@ importers:
       "@types/react-dom":
         specifier: ^19
         version: 19.3.0(@types/react@19.3.4)
+      "@types/seedrandom":
+        specifier: ^3.0.8
+        version: 3.0.8
       eslint:
         specifier: ^10
         version: 10.17.0(jiti@2.7.0)
@@ -415,6 +424,13 @@ packages:
         integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==
       }
     engines: { node: ^20.19.0 || ^22.13.0 || >=24 }
+
+  "@faker-js/faker@10.6.0":
+    resolution:
+      {
+        integrity: sha512-3RQHgEtvL1Frl/d1cSreo7qhJ3Gk1OdNUai/CtZ8G+wYeRQnJih3s9xJ9/kgYekPQRdwgh0HXRPqMlzWGwivIQ==
+      }
+    engines: { node: ^20.19.0 || ^22.13.0 || ^23.5.0 || >=24.0.0, npm: ">=10" }
 
   "@floating-ui/core@1.8.1":
     resolution:
@@ -1224,6 +1240,12 @@ packages:
     resolution:
       {
         integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==
+      }
+
+  "@types/seedrandom@3.0.8":
+    resolution:
+      {
+        integrity: sha512-TY1eezMU2zH2ozQoAFAQFOPpvP15g+ZgSfTZt31AUUH/Rxtnz3H+A/Sv1Snw2/amp//omibc+AEkTaA8KUeOLQ==
       }
 
   "@types/validate-npm-package-name@4.0.2":
@@ -3946,6 +3968,12 @@ packages:
         integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==
       }
 
+  seedrandom@3.0.5:
+    resolution:
+      {
+        integrity: sha512-8OwmbklUNzwezjGInmZ+2clQmExQPvomqjL7LFqOYqtmuxRgQYqOD3mHaU+MvZn5FLUeVxVfQjwLZW/n/JFuqg==
+      }
+
   semver@6.3.2:
     resolution:
       {
@@ -4830,6 +4858,8 @@ snapshots:
       "@eslint/core": 1.2.1
       levn: 0.4.1
 
+  "@faker-js/faker@10.6.0": {}
+
   "@floating-ui/core@1.8.1":
     dependencies:
       "@floating-ui/utils": 0.2.13
@@ -5232,6 +5262,8 @@ snapshots:
   "@types/react@19.3.4":
     dependencies:
       csstype: 3.2.4
+
+  "@types/seedrandom@3.0.8": {}
 
   "@types/validate-npm-package-name@4.0.2": {}
 
@@ -6919,6 +6951,8 @@ snapshots:
       is-regex: 1.2.1
 
   scheduler@0.28.0: {}
+
+  seedrandom@3.0.5: {}
 
   semver@6.3.2: {}
 
