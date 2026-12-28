@@ -4,6 +4,11 @@ export const de = {
   randomSeed: "Zufalls-Seed",
   likes: "Likes",
   reviews: "Bewertungen",
+
   loading: "Wird geladen",
-  error: "Irgendetwas ist schiefgelaufen"
+  error: "Irgendetwas ist schiefgelaufen",
+
+  paginationNext: "Weiter",
+  paginationPrev: "Zurück",
+  paginationPage: "Seite"
 } as const;

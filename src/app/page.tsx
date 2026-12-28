@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
 import { Toolbar, ToolbarValues } from "@/features/movie-controls";
+import { AppPagination } from "@/shared/ui/app-pagination";
 import { fetchMovies } from "@/shared/api/movies";
 import { DEFAULT_LOCALE } from "@/shared/config/locales";
 import { t } from "@/shared/i18n";
@@ -16,6 +17,7 @@ export default function Home() {
     avgReviews: 2.5
   });
 
+  const [page, setPage] = useState(1);
   const debouncedSeed = useDebouncedValue(params.seed, 300);
   const debouncedLikes = useDebouncedValue(params.avgLikes, 300);
   const debouncedReviews = useDebouncedValue(params.avgReviews, 300);
@@ -28,7 +30,7 @@ export default function Home() {
         avgLikes: debouncedLikes,
         avgReviews: debouncedReviews,
         locale: params.locale,
-        page: 1
+        page
       }
     ],
     queryFn: () =>
@@ -37,7 +39,7 @@ export default function Home() {
         avgLikes: debouncedLikes,
         avgReviews: debouncedReviews,
         locale: params.locale,
-        page: 1
+        page
       }),
     placeholderData: (prevData) => prevData
   });
@@ -58,6 +60,7 @@ export default function Home() {
           ))}
         </div>
       )}
+      <AppPagination locale={params.locale} page={data?.page ?? 1} onPageChange={setPage} />
     </main>
   );
 }
