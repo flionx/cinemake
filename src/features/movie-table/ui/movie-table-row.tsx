@@ -89,7 +89,7 @@ function MovieContent({ movie, locale }: Props) {
           {t("director", locale)}: <span className="text-muted-foreground">{movie.director}</span>
         </div>
         <div className="lg:text-base">
-          {t("actors", locale)}:
+          {t("actors", locale)}:{" "}
           <span className="text-muted-foreground">{movie.actors.join(", ")}</span>
         </div>
 
