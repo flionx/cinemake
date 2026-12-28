@@ -5,8 +5,19 @@ export const uk = {
   likes: "Вподобання",
   reviews: "Відгуки",
 
-  loading: "Вантаження",
+  title: "Назва",
+  actors: "Актори",
+  genre: "Жанр",
+  year: "Рік",
+  director: "Режисер",
+  duration: "Тривалість",
+  minutes: "мин",
+
+  table: "Таблиця",
+  gallery: "Галерея",
+
   error: "Щось пішло не так",
+  loading: "Вантаження",
 
   paginationNext: "Далі",
   paginationPrev: "Попередня",

@@ -5,6 +5,17 @@ export const de = {
   likes: "Likes",
   reviews: "Bewertungen",
 
+  title: "Titel",
+  actors: "Schauspieler",
+  genre: "Genre",
+  year: "Jahr",
+  director: "Regisseur",
+  duration: "Dauer",
+  minutes: "min",
+
+  table: "Tabelle",
+  gallery: "Galerie",
+
   loading: "Wird geladen",
   error: "Irgendetwas ist schiefgelaufen",
 

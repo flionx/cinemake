@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
 import { Toolbar, ToolbarValues } from "@/features/movie-controls";
 import { AppPagination } from "@/shared/ui/app-pagination";
+import { MovieTable } from "@/features/movie-table";
 import { fetchMovies } from "@/shared/api/movies";
 import { DEFAULT_LOCALE } from "@/shared/config/locales";
 import { t } from "@/shared/i18n";
@@ -44,23 +45,24 @@ export default function Home() {
     placeholderData: (prevData) => prevData
   });
 
+  const handleChangeParams = (newParams: ToolbarValues) => {
+    setParams(newParams);
+    setPage(1);
+  };
+
   return (
     <main className="container mx-auto space-y-6 p-4">
       <h1 className="text-2xl font-bold tracking-tight">Cinemake</h1>
-      <Toolbar values={params} onChange={setParams} />
+      <Toolbar values={params} onChange={handleChangeParams} />
 
       {isLoading && <p className="text-muted-foreground">{t("loading", params.locale)}...</p>}
       {isError && <p className="text-destructive">{t("error", params.locale)}</p>}
       {data && (
-        <div className="border">
-          {data.movies.map((m) => (
-            <div className="border-b py-1 font-mono text-sm last:border-none" key={m.id}>
-              {[m.id, m.genre, m.title, m.actors?.join(", ") || "—", m.year].join(" | ")}
-            </div>
-          ))}
-        </div>
+        <>
+          <MovieTable movies={data.movies} locale={params.locale} />
+          <AppPagination page={data.page} onPageChange={setPage} locale={params.locale} />
+        </>
       )}
-      <AppPagination locale={params.locale} page={data?.page ?? 1} onPageChange={setPage} />
     </main>
   );
 }

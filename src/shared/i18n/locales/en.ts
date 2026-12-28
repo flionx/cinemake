@@ -5,6 +5,17 @@ export const en = {
   likes: "Likes",
   reviews: "Reviews",
 
+  title: "Title",
+  actors: "Actors",
+  genre: "Genre",
+  year: "Year",
+  director: "Director",
+  duration: "Duration",
+  minutes: "min",
+
+  table: "Table",
+  gallery: "Gallery",
+
   loading: "Loading",
   error: "Something went wrong",
 
