@@ -47,7 +47,7 @@ export function Toolbar({ values, onChange }: ToolbarProps) {
         <div className="relative w-30 md:w-45">
           <Input
             id="seed"
-            className="pr-7 font-mono md:px-3 md:py-5"
+            className="pr-8 font-mono md:px-3 md:py-5 md:pr-8"
             value={values.seed}
             onChange={(e) => update({ seed: e.target.value })}
           />
