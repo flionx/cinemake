@@ -45,7 +45,8 @@ export interface TrailerText {
   text: string;
   startMs: number;
   durationMs: number;
-  animation: "fade" | "slideUp" | "zoomIn";
+  animation:
+    "fade" | "slideUp" | "zoomIn" | "scalePulse" | "typewriter" | "slideLeft" | "slideRight";
   position: "center" | "bottom";
   fontSizePx: number;
   fontWeight: number;

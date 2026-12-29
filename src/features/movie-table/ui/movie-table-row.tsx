@@ -1,26 +1,26 @@
 "use client";
 
-import { useState } from "react";
 import { cn } from "cn";
-import { ChevronDown, MessageCircle, Play, ThumbsUp } from "lucide-react";
+import { ChevronDown, MessageCircle, ThumbsUp } from "lucide-react";
 import { TableCell, TableRow } from "@/shared/ui/table";
+import { TrailerPlayer } from "@/features/trailer";
 import type { SupportedLocale } from "@/shared/config/locales";
 import type { Movie } from "@/entities/movie";
 import { t } from "@/shared/i18n";
 
-interface Props {
+interface MovieTableRowProps {
   movie: Movie;
   locale: SupportedLocale;
+  isOpen: boolean;
+  onToggle: () => void;
 }
 
-export function MovieTableRow({ movie, locale }: Props) {
-  const [open, setOpen] = useState(false);
-
+export function MovieTableRow({ movie, locale, isOpen, onToggle }: MovieTableRowProps) {
   return (
     <>
-      <TableRow className="cursor-pointer" onClick={() => setOpen((v) => !v)}>
+      <TableRow className="cursor-pointer" onClick={onToggle}>
         <TableCell>
-          <ChevronDown className={cn("size-4 transition-transform", open && "-rotate-180")} />
+          <ChevronDown className={cn("size-4 transition-transform", isOpen && "-rotate-180")} />
         </TableCell>
         <TableCell className="text-muted-foreground">{movie.id}</TableCell>
         <TableCell className="font-medium">{movie.title}</TableCell>
@@ -29,7 +29,7 @@ export function MovieTableRow({ movie, locale }: Props) {
         <TableCell>{movie.year}</TableCell>
       </TableRow>
 
-      {open && (
+      {isOpen && (
         <TableRow className="bg-muted/40 hover:bg-muted/40">
           <TableCell colSpan={6} className="p-0">
             <MovieContent movie={movie} locale={locale} />
@@ -40,28 +40,13 @@ export function MovieTableRow({ movie, locale }: Props) {
   );
 }
 
-function MovieContent({ movie, locale }: Props) {
+type MovieContentProps = Pick<MovieTableRowProps, "movie" | "locale">;
+
+function MovieContent({ movie, locale }: MovieContentProps) {
   return (
     <div className="grid gap-6 p-4 md:grid-cols-[2fr_3fr]">
       <div className="space-y-2">
-        <div className="relative aspect-video overflow-hidden rounded-md">
-          <div className="absolute inset-0 bg-linear-to-b from-neutral-800 via-neutral-900 to-black" />
-          <div className="relative flex h-full flex-col items-center justify-center px-6 text-center text-white">
-            <div className="text-xl font-bold tracking-tight">{movie.title}</div>
-            <div className="mt-1 text-xs text-neutral-400">
-              {movie.year} · {movie.genre}
-            </div>
-          </div>
-          <button
-            type="button"
-            disabled
-            className="absolute inset-0 flex items-center justify-center bg-black/0 transition hover:bg-black/20 disabled:cursor-not-allowed"
-          >
-            <div className="rounded-full bg-black/60 p-3">
-              <Play className="size-5 text-white" fill="currentColor" />
-            </div>
-          </button>
-        </div>
+        <TrailerPlayer movie={movie} locale={locale} />
         <div className="flex justify-center gap-2">
           <div className="bg-primary/80 text-accent flex w-fit items-center gap-1 rounded-full px-2 py-1">
             <span className="font-bold">{movie.likes}</span>

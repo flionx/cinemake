@@ -12,10 +12,22 @@ const FILTERS = [
   "grayscale(0.4) contrast(1.2)",
   "brightness(0.85) contrast(1.15)",
   "saturate(1.4) contrast(1.1)",
-  "brightness(1.1) sepia(0.15) contrast(1.05)"
+  "brightness(1.1) sepia(0.15) contrast(1.05)",
+  "contrast(1.3) saturate(0.7) sepia(0.2)",
+  "hue-rotate(-15deg) brightness(0.9)",
+  "invert(0.05) contrast(1.2)",
+  "blur(0.5px) contrast(1.1)"
 ] as const;
 
-const TEXT_ANIMATIONS: TrailerText["animation"][] = ["fade", "slideUp", "zoomIn"];
+const TEXT_ANIMATIONS: TrailerText["animation"][] = [
+  "fade",
+  "slideUp",
+  "zoomIn",
+  "slideLeft",
+  "slideRight",
+  "scalePulse",
+  "typewriter"
+];
 
 function pick<T>(prng: () => number, arr: readonly T[]): T {
   return arr[Math.floor(prng() * arr.length)];
@@ -63,25 +75,31 @@ export async function generateTrailerParams(input: {
   }
 
   const durationMs = Math.round(totalDurationSec * 1000);
-  const clipMs = Math.round(clipDurationSec * 1000);
 
   const { trailerTags, starring } = await getTrailerLocaleData(input.locale);
 
   const tag = pick(prng, trailerTags);
-  const tagDurationMs = Math.max(500, Math.min(clipMs - 600, Math.round(durationMs * 0.35)));
-  const starringStartMs = Math.min(clipMs + 300, Math.round(durationMs * 0.35));
-  const starringDurationMs = Math.max(500, Math.min(clipMs - 600, Math.round(durationMs * 0.3)));
-  const titleStartMs = Math.round(durationMs * 0.65);
-  const titleDurationMs = Math.max(500, durationMs - titleStartMs);
+  const gapMs = 180;
+
+  const tagStartMs = 300;
+  const tagEndMs = Math.max(tagStartMs + 700, Math.round(durationMs * 0.32));
+  const tagDurationMs = tagEndMs - tagStartMs;
+
+  const starringStartMs = tagEndMs + gapMs;
+  const starringEndMs = Math.max(starringStartMs + 700, Math.round(durationMs * 0.64));
+  const starringDurationMs = starringEndMs - starringStartMs;
+
+  const titleStartMs = starringEndMs + gapMs;
+  const titleDurationMs = Math.max(900, durationMs - titleStartMs);
 
   const texts: TrailerText[] = [
     {
       text: tag,
-      startMs: 400,
+      startMs: tagStartMs,
       durationMs: tagDurationMs,
       animation: pick(prng, TEXT_ANIMATIONS),
-      position: "bottom",
-      fontSizePx: 32,
+      position: "center",
+      fontSizePx: 34,
       fontWeight: 600,
       color: "#ffffff"
     },
@@ -90,8 +108,8 @@ export async function generateTrailerParams(input: {
       startMs: starringStartMs,
       durationMs: starringDurationMs,
       animation: pick(prng, TEXT_ANIMATIONS),
-      position: "bottom",
-      fontSizePx: 28,
+      position: "center",
+      fontSizePx: 30,
       fontWeight: 500,
       color: "#ffffff"
     },

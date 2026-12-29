@@ -57,11 +57,11 @@ export default function Home() {
   };
 
   return (
-    <main className="container mx-auto p-4 py-0">
+    <main className="container mx-auto p-4 pt-0">
       <Tabs value={view} onValueChange={(v) => setView(v as ViewMode)}>
         <div className="bg-background sticky top-0 z-10 space-y-6 rounded-b-sm py-4">
           <h1 className="text-2xl font-bold tracking-tight">Cinemake</h1>
-          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
             <Toolbar values={params} onChange={handleChangeParams} />
 
             <TabsList>

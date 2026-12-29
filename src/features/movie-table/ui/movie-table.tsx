@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { MovieTableRow } from "./movie-table-row";
 import type { SupportedLocale } from "@/shared/config/locales";
@@ -10,6 +13,8 @@ interface MovieTableProps {
 }
 
 export function MovieTable({ movies, locale }: MovieTableProps) {
+  const [openId, setOpenId] = useState<number | null>(null);
+
   return (
     <div className="rounded-md border">
       <Table>
@@ -25,7 +30,13 @@ export function MovieTable({ movies, locale }: MovieTableProps) {
         </TableHeader>
         <TableBody>
           {movies.map((movie) => (
-            <MovieTableRow key={movie.id} movie={movie} locale={locale} />
+            <MovieTableRow
+              key={movie.id}
+              movie={movie}
+              locale={locale}
+              isOpen={openId === movie.id}
+              onToggle={() => setOpenId((prev) => (prev === movie.id ? null : movie.id))}
+            />
           ))}
         </TableBody>
       </Table>

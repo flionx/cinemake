@@ -21,7 +21,7 @@ export function Toolbar({ values, onChange }: ToolbarProps) {
   const update = (patch: Partial<ToolbarValues>) => onChange({ ...values, ...patch });
 
   return (
-    <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
+    <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
       <div className="flex flex-col gap-1">
         <Label htmlFor="locale">{t("language", values.locale)}</Label>
         <Select
