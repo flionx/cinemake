@@ -39,6 +39,7 @@ export async function generateTrailerParams(input: {
   title: string;
   actor: string;
   locale: SupportedLocale;
+  usedFirstClipIds?: string[];
 }): Promise<TrailerParams> {
   const prng = createPagePrng(input.seed, `trailer:${input.index}`);
   const clipCount = 2 + Math.floor(prng() * 2);
@@ -47,7 +48,11 @@ export async function generateTrailerParams(input: {
 
   const clips: TrailerClip[] = [];
   for (let i = 0; i < clipCount; i++) {
-    const video = pick(prng, VIDEOS);
+    let video = pick(prng, VIDEOS);
+    if (i === 0 && input.usedFirstClipIds && input.usedFirstClipIds.length > 0) {
+      const available = VIDEOS.filter((v) => !input.usedFirstClipIds!.includes(v.id));
+      video = available.length > 0 ? pick(prng, available) : video;
+    }
     const filter = pick(prng, FILTERS);
     const zoomFrom = 1 + prng() * 0.15;
     const zoomTo = 1 + prng() * 0.15;

@@ -45,6 +45,7 @@ export async function GET(request: NextRequest) {
 
   const movies: Movie[] = [];
   const usedTitles = new Set<string>();
+  const usedFirstClipIds: string[] = [];
 
   for (let i = 0; i < PAGE_SIZE; i++) {
     const index = (page - 1) * PAGE_SIZE + i + 1;
@@ -84,8 +85,10 @@ export async function GET(request: NextRequest) {
       index,
       title,
       actor: actors[0],
-      locale
+      locale,
+      usedFirstClipIds
     });
+    if (trailer.clips[0]) usedFirstClipIds.push(trailer.clips[0].videoId);
 
     movies.push({
       id: index,
