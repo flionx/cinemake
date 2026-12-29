@@ -4,7 +4,14 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type SupportedLocale } from "@/share
 import { createPagePrng, seedToInt32 } from "@/shared/lib/seed";
 import { parseNumber, parseRange } from "@/shared/lib/parse";
 import { roundRandom } from "@/shared/lib/round-random";
-import type { Movie, Review } from "@/entities/movie";
+import {
+  generateGenre,
+  generateMovieReviews,
+  generateTitle,
+  generateTrailerParams,
+  type Movie
+} from "@/entities/movie";
+import { getTrailerLocaleData } from "@/shared/lib/trailer-locales";
 
 const PAGE_SIZE = 10;
 
@@ -34,31 +41,54 @@ export async function GET(request: NextRequest) {
     : "en";
 
   const faker = getFaker(locale);
+  const localeData = await getTrailerLocaleData(locale);
 
   const movies: Movie[] = [];
+  const usedTitles = new Set<string>();
+  const usedFirstClipIds: string[] = [];
 
   for (let i = 0; i < PAGE_SIZE; i++) {
     const index = (page - 1) * PAGE_SIZE + i + 1;
-    const prng = createPagePrng(seed, index);
 
-    const numericSeed = seedToInt32(seed, `movie:${index}`);
-    faker.seed(numericSeed);
+    const moviePrng = createPagePrng(seed, index);
+    faker.seed(seedToInt32(seed, `movie:${index}`));
 
-    const title = faker.company.name();
+    let title = generateTitle(moviePrng, localeData);
+    let titleAttempt = 0;
+    while (usedTitles.has(title) && titleAttempt < 30) {
+      const retryPrng = createPagePrng(seed, `title-retry:${index}:${titleAttempt}`);
+      title = generateTitle(retryPrng, localeData);
+      titleAttempt++;
+    }
+    usedTitles.add(title);
+
     const actorsCount = faker.number.int({ min: 2, max: 4 });
     const actors = Array.from({ length: actorsCount }, () => faker.person.fullName());
     const director = faker.person.fullName();
     const duration = faker.number.int({ min: 80, max: 180 });
     const year = faker.number.int({ min: 1970, max: 2026 });
-    const genre = faker.book.genre();
-    const likes = roundRandom(avgLikes, prng);
+    const genre = generateGenre(moviePrng, localeData);
 
-    const reviewsCount = roundRandom(avgReviews, prng);
-    const reviews: Review[] = Array.from({ length: reviewsCount }, (_, ri) => ({
-      id: ri + 1,
-      author: faker.person.fullName(),
-      text: faker.lorem.sentence()
-    }));
+    const likesPrng = createPagePrng(seed, `likes:${index}`);
+    const likes = roundRandom(avgLikes, likesPrng);
+
+    const reviewsPrng = createPagePrng(seed, `reviews:${index}`);
+    const reviewsCount = roundRandom(avgReviews, reviewsPrng);
+    faker.seed(seedToInt32(seed, `reviews:${index}`));
+
+    const reviews = generateMovieReviews(reviewsPrng, localeData, genre, reviewsCount, () =>
+      faker.person.fullName()
+    );
+
+    const trailer = await generateTrailerParams({
+      seed,
+      index,
+      title,
+      actor: actors[0],
+      locale,
+      usedFirstClipIds
+    });
+    if (trailer.clips[0]) usedFirstClipIds.push(trailer.clips[0].videoId);
 
     movies.push({
       id: index,
@@ -68,7 +98,7 @@ export async function GET(request: NextRequest) {
       duration,
       year,
       genre,
-      trailer: { seed: `${seed}:${index}` },
+      trailer,
       likes,
       reviews
     });

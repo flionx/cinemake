@@ -13,6 +13,7 @@ export const de = {
   duration: "Dauer",
   minutes: "min",
 
+  theme: "Design",
   table: "Tabelle",
   gallery: "Galerie",
 

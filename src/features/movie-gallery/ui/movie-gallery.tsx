@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useInView } from "react-intersection-observer";
 import { MovieGalleryCard } from "./movie-gallery-card";
@@ -9,6 +9,8 @@ import { t } from "@/shared/i18n";
 
 type MovieGalleryProps = Pick<MoviesRequest, "locale" | "seed" | "avgLikes" | "avgReviews">;
 export function MovieGallery({ locale, seed, avgLikes, avgReviews }: MovieGalleryProps) {
+  const [openId, setOpenId] = useState<number | null>(null);
+
   const { data, isLoading, isError, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useInfiniteQuery({
       queryKey: ["movies-gallery", { locale, seed, avgLikes, avgReviews }],
@@ -45,7 +47,13 @@ export function MovieGallery({ locale, seed, avgLikes, avgReviews }: MovieGaller
     <div className="mx-auto max-w-7xl space-y-4">
       <div className="flex flex-col gap-4">
         {movies.map((movie) => (
-          <MovieGalleryCard key={movie.id} movie={movie} locale={locale} />
+          <MovieGalleryCard
+            key={movie.id}
+            movie={movie}
+            locale={locale}
+            isOpen={openId === movie.id}
+            onToggle={() => setOpenId((prev) => (prev === movie.id ? null : movie.id))}
+          />
         ))}
       </div>
 
