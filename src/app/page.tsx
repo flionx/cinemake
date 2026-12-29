@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { SquareTextAlignMiddleLeft, TableProperties } from "lucide-react";
 import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
 import { Toolbar, type ToolbarValues } from "@/features/movie-controls";
+import { ToggleTheme } from "@/features/toggle-theme";
 import { AppPagination } from "@/shared/ui/app-pagination";
 import { MovieTable } from "@/features/movie-table";
 import { MovieGallery } from "@/features/movie-gallery";
@@ -59,8 +60,11 @@ export default function Home() {
   return (
     <main className="container mx-auto p-4 pt-0">
       <Tabs value={view} onValueChange={(v) => setView(v as ViewMode)}>
-        <div className="bg-background sticky top-0 z-10 space-y-6 rounded-b-sm py-4">
-          <h1 className="text-2xl font-bold tracking-tight">Cinemake</h1>
+        <div className="bg-background sticky top-0 z-10 space-y-6 rounded-b-sm py-4 transition-colors">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="text-2xl font-bold tracking-tight">Cinemake</h1>
+            <ToggleTheme locale={params.locale} />
+          </div>
           <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
             <Toolbar values={params} onChange={handleChangeParams} />
 

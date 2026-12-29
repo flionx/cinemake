@@ -13,6 +13,7 @@ export const uk = {
   duration: "Тривалість",
   minutes: "мин",
 
+  theme: "Тема",
   table: "Таблиця",
   gallery: "Галерея",
 
