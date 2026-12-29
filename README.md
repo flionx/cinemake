@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cinemake
 
-## Getting Started
+A seed-driven generator for fake movie catalogs-complete with procedural canvas trailers and synthesized audio—with localization in English, German, and Ukrainian. Built with Next.js, TypeScript, Tailwind CSS, and TanStack Query.
 
-First, run the development server:
+**Live demo:** https://cinemake-flionx.vercel.app/
+
+## Features
+
+- Deterministic generation by seed with independent controls for likes, reviews, and locale.- Switch between a responsive table view and an infinite-scrolling gallery view with expandable details.
+- Canvas trailer player with freeze frame poster and synthesized Web Audio API soundtrack.
+- Light / dark theme toggle
+
+## Stack
+
+| Area            | Tools                       |
+| --------------- | --------------------------- |
+| Framework       | Next.js 16, React 19        |
+| Language        | TypeScript                  |
+| Styling         | Tailwind CSS 4, shadcn/ui   |
+| Infinite scroll | react-intersection-observer |
+| Data            | @faker-js/faker             |
+| PRNG            | seedrandom                  |
+
+## Getting started
+
+### Prerequisites
+
+Node.js 22+, pnpm (version pinned in `package.json` via `packageManager`)
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/flionx/cinemake.git
+cd cinemake
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command          | Description              |
+| ---------------- | ------------------------ |
+| `pnpm dev`       | Start the dev server     |
+| `pnpm build`     | Production build         |
+| `pnpm start`     | Run the production build |
+| `pnpm format`    | Run prettier             |
+| `pnpm lint`      | Run ESLint               |
+| `pnpm typecheck` | Run TypeScript check     |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Architecture
 
-## Learn More
+The code follows a [Feature-Sliced Design](https://feature-sliced.design) layout. `src/app` holds only Next.js routes.
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/        Next.js routes, layout, and providers
+  features/   movie-controls, movie-gallery, movie-table, trailer
+  entities/   movie
+  shared/     ui kit, api, config, i18n, lib
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the [MIT License](./LICENSE).
