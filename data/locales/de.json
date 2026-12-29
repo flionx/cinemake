@@ -29,7 +29,10 @@
     "{noun}: {subtitle}",
     "{adj} {noun} {number}",
     "Jenseits von {place}",
-    "{noun} ohne Wiederkehr"
+    "{noun} ohne Wiederkehr",
+    "Im Schatten von {place}",
+    "Chronik: {subtitle}",
+    "Aktenzeichen {number}"
   ],
   "titleNouns": [
     "Schatten",
@@ -47,7 +50,15 @@
     "Signal",
     "Hafen",
     "Chiffre",
-    "Zitadelle"
+    "Zitadelle",
+    "Kompass",
+    "Archiv",
+    "Echo",
+    "Monument",
+    "Labyrinth",
+    "Fundament",
+    "Relikt",
+    "Refugium"
   ],
   "titleAdjectives": [
     "Stille",
@@ -65,7 +76,15 @@
     "Hohle",
     "Eiserne",
     "Kalte",
-    "Brüchige"
+    "Brüchige",
+    "Blasse",
+    "Nördliche",
+    "Unbekannte",
+    "Wache",
+    "Schlafende",
+    "Stählerne",
+    "Flüchtige",
+    "Souveräne"
   ],
   "titlePlaces": [
     "Morgen",
@@ -75,7 +94,11 @@
     "Gestern",
     "dem Meer",
     "Grauhafen",
-    "Nebeltal"
+    "Nebeltal",
+    "dem Eis",
+    "Eisenfeld",
+    "der Wüste",
+    "dem Turm"
   ],
   "titleSubtitles": [
     "Ursprünge",
@@ -84,7 +107,10 @@
     "Die Rückkehr",
     "Nachwirkungen",
     "Stunde Null",
-    "Final Cut"
+    "Final Cut",
+    "Toter Winkel",
+    "Schwarze Liste",
+    "Der Aufbruch"
   ],
   "reviewParts": {
     "openers": [

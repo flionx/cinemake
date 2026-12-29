@@ -29,7 +29,10 @@
     "{noun}: {subtitle}",
     "{adj} {noun} {number}",
     "Beyond the {noun}",
-    "{noun} Without End"
+    "{noun} Without End",
+    "Beneath {place}",
+    "Case File {number}",
+    "Notes on {subtitle}"
   ],
   "titleNouns": [
     "Shadow",
@@ -47,7 +50,15 @@
     "Signal",
     "Harbor",
     "Cipher",
-    "Citadel"
+    "Citadel",
+    "Compass",
+    "Archive",
+    "Echo",
+    "Monolith",
+    "Labyrinth",
+    "Bastion",
+    "Relic",
+    "Sanctuary"
   ],
   "titleAdjectives": [
     "Silent",
@@ -65,7 +76,15 @@
     "Hollow",
     "Iron",
     "Winter",
-    "Fractured"
+    "Fractured",
+    "Pale",
+    "Northern",
+    "Unknown",
+    "Sleepless",
+    "Dormant",
+    "Steel",
+    "Fleeting",
+    "Sovereign"
   ],
   "titlePlaces": [
     "Tomorrow",
@@ -75,7 +94,11 @@
     "Yesterday",
     "the Sea",
     "Glass Bay",
-    "Ash Valley"
+    "Ash Valley",
+    "the Frost",
+    "Iron Ridge",
+    "the Wastes",
+    "the Spire"
   ],
   "titleSubtitles": [
     "Origins",
@@ -84,7 +107,10 @@
     "The Return",
     "Aftermath",
     "Zero Hour",
-    "Final Cut"
+    "Final Cut",
+    "Blind Spot",
+    "Blacklist",
+    "First Light"
   ],
   "reviewParts": {
     "openers": [

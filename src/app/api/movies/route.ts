@@ -44,6 +44,7 @@ export async function GET(request: NextRequest) {
   const localeData = await getTrailerLocaleData(locale);
 
   const movies: Movie[] = [];
+  const usedTitles = new Set<string>();
 
   for (let i = 0; i < PAGE_SIZE; i++) {
     const index = (page - 1) * PAGE_SIZE + i + 1;
@@ -51,7 +52,15 @@ export async function GET(request: NextRequest) {
     const moviePrng = createPagePrng(seed, index);
     faker.seed(seedToInt32(seed, `movie:${index}`));
 
-    const title = generateTitle(moviePrng, localeData);
+    let title = generateTitle(moviePrng, localeData);
+    let titleAttempt = 0;
+    while (usedTitles.has(title) && titleAttempt < 30) {
+      const retryPrng = createPagePrng(seed, `title-retry:${index}:${titleAttempt}`);
+      title = generateTitle(retryPrng, localeData);
+      titleAttempt++;
+    }
+    usedTitles.add(title);
+
     const actorsCount = faker.number.int({ min: 2, max: 4 });
     const actors = Array.from({ length: actorsCount }, () => faker.person.fullName());
     const director = faker.person.fullName();
