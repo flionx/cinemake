@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
   const avgReviews = parseRange(searchParams.get("avgReviews"), 2.5);
   const locale = SUPPORTED_LOCALES.includes(localeParam as SupportedLocale)
     ? (localeParam as SupportedLocale)
-    : "en";
+    : DEFAULT_LOCALE;
 
   const faker = getFaker(locale);
   const localeData = await getTrailerLocaleData(locale);
